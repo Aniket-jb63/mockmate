@@ -11,10 +11,10 @@ import djangoLogo from './assets_icons/django.svg';
 import { useDispatch } from 'react-redux';
 import { setQuestions } from '../redux/questionSlice';
 
-import { 
-  Users, 
-  TrendingUp, 
-  MessageSquare, 
+import {
+  Users,
+  TrendingUp,
+  MessageSquare,
   Palette,
 } from 'lucide-react';
 
@@ -99,9 +99,9 @@ const HomePage = () => {
           navigate(`/interview/${topicId}`);
         }else{
           console.log("Error fetching interview questions:", response.status);
-          alert(response.message);
+          alert(res.message);
           return;
-        } 
+        }
       }
     catch(error){
       console.error("catch block : Error fetching interview questions:", error);
@@ -119,12 +119,12 @@ const HomePage = () => {
           {/* Left Side - Fixed Image */}
           <div className="col-lg-6 left-panel">
             <div className="image-container">
-              <img 
-                src="https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1600&fit=crop" 
+              <img
+                src="https://images.pexels.com/photos/5428836/pexels-photo-5428836.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1600&fit=crop"
                 alt="Student preparing for interview"
                 className="interview-image"
               />
-              
+
               <div className="image-overlay">
                 <div className="overlay-content">
                   <h2 className="text-white fw-bold mb-3">Master Your Interview Skills</h2>
@@ -141,11 +141,11 @@ const HomePage = () => {
                 <h1 className="display-5 fw-bold text-dark mb-2">Interview Topics</h1>
                 <p className="text-secondary fs-5 mb-5">Select a topic to begin your mock interview practice</p>
               </div>
-              
+
               <div className="cards-grid">
                 {interviewTopics.map((topic) => (
-                  <div 
-                    key={topic.id} 
+                  <div
+                    key={topic.id}
                     className="topic-card"
                     onClick={() => handleCardClick(topic.id)}
                   >
